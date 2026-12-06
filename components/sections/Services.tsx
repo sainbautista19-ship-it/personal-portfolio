@@ -36,7 +36,7 @@ export function Services() {
             </p>
             <p className="mt-3 text-sm text-paper/70">Hourly or fixed project pricing.</p>
           </div>
-          <ul className="grid gap-px bg-rule sm:grid-cols-3">
+          <ul className="grid gap-px bg-rule sm:grid-cols-2">
             {rateTiers.map((t) => (
               <li key={t.name} className="bg-ink p-6">
                 <p className="font-wide text-2xl font-extrabold text-tangerine">{t.rate}</p>

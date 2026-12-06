@@ -48,11 +48,11 @@ export const handOffTasks = [
   { id: "social", label: "Social media management & scheduling", hours: 4, rate: [10, 10] },
   { id: "design", label: "Graphic design & marketing creatives", hours: 5, rate: [10, 10] },
   { id: "video", label: "Video editing, YouTube & short-form content", hours: 5, rate: [12, 12] },
-  { id: "blog", label: "Blog writing, SEO & website updates", hours: 4, rate: [10, 12] },
+  { id: "blog", label: "Blog writing, SEO & website updates", hours: 4, rate: [10, 10] },
   { id: "admin", label: "Executive & administrative assistance", hours: 5, rate: [10, 10] },
-  { id: "sales", label: "Lead generation, sales outreach & CRM management", hours: 4, rate: [12, 12] },
+  { id: "sales", label: "Lead generation, sales outreach & CRM management", hours: 4, rate: [10, 10] },
   { id: "support", label: "Inbox management, customer support & client communication", hours: 3, rate: [10, 10] },
-  { id: "ai", label: "AI content creation, podcasts & workflow automation", hours: 3, rate: [12, 12] },
+  { id: "ai", label: "AI content creation, podcasts & workflow automation", hours: 3, rate: [10, 10] },
 ] satisfies { id: string; label: string; hours: number; rate: [number, number] }[];
 
 // Fixed-price project option shown under the estimator.
@@ -71,16 +71,18 @@ export const projectWork = {
 
 // Pricing tiers shown under Services. Keep these in step with the estimator rates above.
 export const rateTiers = [
-  { name: "General support & content", rate: "$10/hr", detail: "Social media, graphics, blogging, admin, inbox and calendar support." },
-  { name: "Marketing & sales", rate: "$12/hr", detail: "Lead generation, cold outreach, CRM, SEO and website updates." },
-  { name: "Multimedia & AI", rate: "$12+/hr", detail: "Video editing, AI-assisted podcast and content creation, and automation support." },
-];
+  {
+    name: "Core services",
+    rate: "$10/hr",
+    detail: "Social media, graphics, blogging, SEO, website updates, admin, inbox, lead generation, CRM, and AI tools & automation support.",
+  },
+  { name: "Video editing", rate: "$12/hr", detail: "Long-form YouTube editing, Reels and short-form content, and podcast clips." },
+]
 
 export const categories = {
   "social-design": "Social Media & Design",
   "video-podcast": "YouTube & Podcast",
-  "blog-seo-web": "Blogs, SEO & Web",
-  "ai-automation": "AI Tools & Automation",
+  "blog-web-ai": "Blog, Web & AI Automation",
   "executive-assistance": "Executive Assistance",
 } as const;
 
@@ -136,10 +138,10 @@ export const caseStudies: CaseStudy[] = [
     category: "video-podcast",
     summary: "A full-length YouTube episode, plus short vertical Reels repurposed from College Shortcuts podcast footage.",
     whatIDid: [
-      "Edited a 24-minute long-form YouTube episode, keeping the conversation tight and easy to follow.",
-      "Cut long podcast conversations down to Reels of their strongest 30 to 70 seconds.",
-      "Added bold animated captions so the Reels work with the sound off.",
-      "Layered in motion-graphic B-roll to keep the pace up between talking-head shots.",
+      "Edited long-form YouTube episodes, refining conversations and improving pacing to create engaging, easy-to-follow videos.",
+      "Repurposed podcast recordings into short-form Reels, selecting the strongest 30–70-second highlights for social media.",
+      "Added animated captions and on-screen text to make short-form videos more engaging and accessible, even without sound.",
+      "Used AI-powered tools to generate supporting visuals and enhance video content, adding variety and keeping viewers engaged.",
     ],
     toolsUsed: [],
     youtube: [{ id: "uMu3ukZY430", title: "How to Help Your Teen Find Their Passion (Before College)", start: 59 }],
@@ -165,11 +167,11 @@ export const caseStudies: CaseStudy[] = [
     slug: "ads-and-event-graphics",
     title: "Ads, Event Flyers & Branded Graphics",
     category: "social-design",
-    summary: "Ad banners, event flyers, social posts and an infographic, all in one consistent brand style.",
+    summary: "Ad banners, event flyers, social posts and video thumbnails, all in one consistent brand style.",
     whatIDid: [
       "Designed ad banners and social posts promoting consultations and free resources.",
       "Created flyers for an in-person event and a partner webinar, with speaker layouts.",
-      "Turned a client onboarding process into a clear, on-brand infographic.",
+      "Designed thumbnails for the channel's student interview episodes.",
     ],
     toolsUsed: ["Canva"],
     images: [
@@ -177,23 +179,7 @@ export const caseStudies: CaseStudy[] = [
       { src: "/work/ads-and-event-graphics/02-event-flyer.webp", alt: "Event flyer for a free parent and student admissions event", width: 1080, height: 1080 },
       { src: "/work/ads-and-event-graphics/03-roadmap-post.webp", alt: "Social post: The roadmap to your dream school", width: 1080, height: 1080 },
       { src: "/work/ads-and-event-graphics/04-webinar-flyer.webp", alt: "Webinar flyer for a partner event on future-ready teens", width: 1800, height: 1800 },
-      { src: "/work/ads-and-event-graphics/05-process-infographic.webp", alt: "Application fast track process infographic", width: 1273, height: 1800 },
-    ],
-  },
-  {
-    slug: "content-calendar",
-    title: "Content Calendar & Post Scheduling",
-    category: "social-design",
-    summary: "A monthly content plan across six channels, scheduled ahead so posting never stalls.",
-    whatIDid: [
-      "Planned a monthly calendar across Instagram, Facebook, TikTok, YouTube, LinkedIn and the blog.",
-      "Mixed tips, promos, webinars and blog posts so each week had variety.",
-      "Scheduled posts in advance across channels in a social media scheduler.",
-    ],
-    toolsUsed: [],
-    images: [
-      { src: "/work/content-calendar/01-content-calendar.webp", alt: "Monthly content calendar across social channels", width: 871, height: 527 },
-      { src: "/work/content-calendar/02-scheduled-posts.webp", alt: "Scheduler calendar with posts queued across channels", width: 1627, height: 808 },
+      { src: "/work/ads-and-event-graphics/05-studentinterview.webp", alt: "YouTube thumbnail: College Shortcuts student interview, episode 46", width: 1672, height: 941 },
     ],
   },
   {
@@ -202,15 +188,15 @@ export const caseStudies: CaseStudy[] = [
     category: "video-podcast",
     summary: "Thumbnails for long-form videos and publishing support for a weekly admissions podcast.",
     whatIDid: [
-      "Designed bold, high-contrast YouTube thumbnails.",
-      "Supported the College Shortcuts YouTube channel's videos and Shorts.",
-      "Published episodes of the College Shortcuts Insider podcast to its site and Apple Podcasts.",
-      "Tracked podcast downloads: 2,939 all-time.",
+      "Designed eye-catching, high-contrast YouTube thumbnails to strengthen video presentation and attract viewers.",
+      "Managed and supported YouTube content publishing, including long-form videos and YouTube Shorts.",
+      "Published and distributed College Shortcuts Insider podcast episodes across the website and Apple Podcasts.",
+      "Produced AI-assisted podcast episodes, including writing episode scripts and using voice-cloning technology to closely match the client's voice and speaking style.",
     ],
     toolsUsed: ["Canva", "YouTube"],
     images: [
       { src: "/work/youtube-podcast/01-thumbnail.webp", alt: "YouTube thumbnail: TEDx speaker tips and improvement", width: 1280, height: 720 },
-      { src: "/work/youtube-podcast/02-youtube-channel.webp", alt: "College Shortcuts YouTube channel videos and Shorts", width: 1185, height: 970 },
+      { src: "/work/youtube-podcast/02-interview-thumbnail.webp", alt: "YouTube thumbnail: The Interview, College Shortcuts", width: 1280, height: 720 },
       { src: "/work/youtube-podcast/03-apple-podcasts.webp", alt: "College Shortcuts Insider podcast on Apple Podcasts", width: 1800, height: 711 },
       { src: "/work/youtube-podcast/04-podcast-site.webp", alt: "Podcast episode page with show notes", width: 1800, height: 925 },
       { src: "/work/youtube-podcast/05-podcast-downloads.webp", alt: "Podcast download stats: 2,939 all-time", width: 1339, height: 400 },
@@ -219,7 +205,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "blog-seo",
     title: "Blog Content & SEO",
-    category: "blog-seo-web",
+    category: "blog-web-ai",
     summary: "SEO blog articles for an admissions consulting site, planned around real search demand.",
     whatIDid: [
       "Wrote and published blog articles, from admissions guides to STEM majors.",
@@ -238,7 +224,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "wix-website",
     title: "Research Institute Website on Wix",
-    category: "blog-seo-web",
+    category: "blog-web-ai",
     summary: "Building and editing pages for a student research institute's website.",
     whatIDid: [
       "Built and edited site sections in the Wix editor, including the publications page.",
@@ -252,7 +238,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "ai-automation",
     title: "AI Tools & Automation Support",
-    category: "ai-automation",
+    category: "blog-web-ai",
     summary: "Setting up and adjusting a prebuilt n8n workflow that drafts articles from a form, plus AI-assisted short clips from long videos.",
     whatIDid: [
       "Configured and modified a prebuilt n8n workflow: a form submission becomes an outline, researched sections, citations and a generated image, saved as a draft in Google Drive.",

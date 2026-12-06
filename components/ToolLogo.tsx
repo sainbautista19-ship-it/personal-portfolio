@@ -4,7 +4,7 @@ import { publicAsset } from "@/lib/assets";
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 // Black or dark-gray logos that would disappear on a dark background; they're inverted to white in dark mode.
-const darkLogos = new Set(["chatgpt", "wix", "capcut", "wordpress"]);
+const darkLogos = new Set(["chatgpt", "wix", "capcut", "wordpress", "elevenlabs"]);
 
 // Logos live in /public/tools/<slug>.svg (e.g. "Close CRM" -> close-crm.svg); each file notes its source.
 export function ToolLogo({ name }: { name: string }) {

@@ -289,6 +289,8 @@ export const tools = [
   "Close CRM",
   "Google Workspace",
   "CapCut",
+  "ElevenLabs",
+  "OnceHub",
 ];
 
 export type SocialKind = "email" | "linkedin";
